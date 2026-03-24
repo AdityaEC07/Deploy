@@ -1,0 +1,527 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Sun, 
+  Battery, 
+  Zap, 
+  ShieldCheck, 
+  ArrowRight, 
+  Menu, 
+  X, 
+  Phone, 
+  Mail, 
+  MapPin,
+  Leaf,
+  TrendingDown,
+  ChevronRight,
+  Globe,
+  CloudSun,
+  Award,
+  Moon
+} from "lucide-react";
+import { useState, useEffect } from "react";
+
+const Navbar = ({ darkMode, setDarkMode }: { darkMode: boolean, setDarkMode: (v: boolean) => void }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? "py-2 sm:py-4" : "py-4 sm:py-8"}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className={`flex justify-between items-center px-4 sm:px-6 py-3 rounded-full transition-all duration-500 ${scrolled ? "glass shadow-lg" : "bg-transparent"}`}>
+          <div className="flex items-center gap-2">
+            <div className="bg-emerald-500 p-1.5 rounded-lg">
+              <Sun className="text-white w-5 h-5" />
+            </div>
+            <span className={`text-lg sm:text-xl font-display font-bold tracking-tight ${scrolled ? "text-slate-900 dark:text-white" : "text-white"}`}>SolarFlow</span>
+          </div>
+          
+          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
+            {["Technology", "Calculator", "Benefits", "Impact"].map((item) => (
+              <a 
+                key={item} 
+                href={`#${item.toLowerCase()}`}
+                className={`text-sm font-medium transition-all hover:text-emerald-500 ${scrolled ? "text-slate-600 dark:text-slate-300" : "text-white/90"}`}
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+
+          <div className="hidden sm:flex items-center gap-3 sm:gap-4">
+            <button 
+              onClick={() => setDarkMode(!darkMode)}
+              className={`p-2 rounded-full transition-all ${scrolled ? "text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800" : "text-white hover:bg-white/10"}`}
+            >
+              {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
+            <button className={`text-sm font-semibold px-4 py-2 rounded-full transition-all ${scrolled ? "text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800" : "text-white hover:bg-white/10"}`}>
+              Log In
+            </button>
+            <button className="bg-emerald-500 hover:bg-emerald-600 text-white px-5 sm:px-6 py-2.5 rounded-full text-sm font-bold transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+              Get Started
+            </button>
+          </div>
+
+          <div className="lg:hidden flex items-center gap-4">
+            <button 
+              onClick={() => setDarkMode(!darkMode)}
+              className={`p-2 rounded-full transition-all ${scrolled ? "text-slate-900 dark:text-white" : "text-white"}`}
+            >
+              {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+            </button>
+            <button onClick={() => setIsOpen(!isOpen)} className={scrolled ? "text-slate-900 dark:text-white" : "text-white"}>
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden glass mx-4 sm:mx-6 mt-4 rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <div className="p-6 sm:p-8 space-y-6">
+              {["Technology", "Calculator", "Benefits", "Impact"].map((item) => (
+                <a 
+                  key={item} 
+                  href={`#${item.toLowerCase()}`}
+                  className="block text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white hover:text-emerald-500"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item}
+                </a>
+              ))}
+              <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-4">
+                <button className="w-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white py-3.5 rounded-2xl font-bold">Log In</button>
+                <button className="w-full bg-emerald-500 text-white py-3.5 rounded-2xl font-bold">Get Started</button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </nav>
+  );
+};
+
+const Hero = () => {
+  return (
+    <section className="relative min-h-screen flex items-center pt-24 pb-12 sm:pt-20 sm:pb-0 overflow-hidden bg-slate-950">
+      {/* Background Video with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline 
+          className="w-full h-full object-cover opacity-60"
+        >
+          <source 
+            src="https://cdn.pixabay.com/video/2021/07/20/82120-577884177_large.mp4" 
+            type="video/mp4" 
+          />
+          Your browser does not support the video tag.
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/60 to-transparent"></div>
+        <div className="absolute inset-0 bg-slate-950/20"></div>
+      </div>
+
+      {/* Background Glows */}
+      <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[70%] sm:w-[50%] h-[50%] bg-emerald-500/20 blur-[80px] sm:blur-[120px] rounded-full"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[70%] sm:w-[50%] h-[50%] bg-blue-500/10 blur-[80px] sm:blur-[120px] rounded-full"></div>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="text-center lg:text-left"
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-emerald-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-6 sm:mb-8">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Next-Gen Solar Technology
+          </div>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold text-white leading-[1] mb-6 sm:mb-8 tracking-tight">
+            The Sun <br className="hidden sm:block" />
+            <span className="text-gradient">Is Your New</span> <br className="hidden sm:block" />
+            Power Plant.
+          </h1>
+          <p className="text-base sm:text-lg lg:text-xl text-slate-400 mb-8 sm:mb-12 leading-relaxed max-w-lg mx-auto lg:mx-0">
+            Experience true energy independence with our AI-optimized solar systems. Save up to 90% on utility costs while powering a sustainable future.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start">
+            <button className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 sm:px-10 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 group shadow-2xl shadow-emerald-500/40 active:scale-95">
+              Start Your Transition
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <button className="bg-white/5 hover:bg-white/10 backdrop-blur-md text-white border border-white/10 px-8 sm:px-10 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg transition-all active:scale-95">
+              View Savings
+            </button>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.2 }}
+          className="relative mt-8 lg:mt-0"
+        >
+          <div className="relative z-10 rounded-[2rem] sm:rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=1200" 
+              alt="Modern Solar Installation" 
+              className="w-full aspect-[4/5] sm:aspect-[4/5] object-cover"
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+            
+            {/* Floating Info Card */}
+            <motion.div 
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 glass-dark p-4 sm:p-6 rounded-2xl sm:rounded-3xl"
+            >
+              <div className="flex justify-between items-center mb-2 sm:mb-4">
+                <p className="text-[10px] sm:text-sm font-bold text-emerald-400 uppercase tracking-widest">Live Efficiency</p>
+                <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
+              </div>
+              <div className="flex items-end gap-2">
+                <span className="text-2xl sm:text-4xl font-display font-bold text-white">98.4%</span>
+                <span className="text-emerald-400 text-[10px] sm:text-sm font-bold mb-1">+2.1% vs Industry Avg</span>
+              </div>
+            </motion.div>
+          </div>
+          
+          {/* Decorative Rings */}
+          <div className="absolute -top-6 -right-6 sm:-top-12 sm:-right-12 w-32 h-32 sm:w-64 sm:h-64 border border-white/5 rounded-full"></div>
+          <div className="absolute -bottom-10 -left-10 sm:-bottom-20 sm:-left-20 w-40 h-40 sm:w-80 sm:h-80 border border-white/5 rounded-full"></div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+const Calculator = () => {
+  const [bill, setBill] = useState(150);
+  const [savings, setSavings] = useState(0);
+
+  useEffect(() => {
+    // Simple calculation: monthly bill * 12 months * 25 years * 0.85 (est savings)
+    setSavings(Math.round(bill * 12 * 25 * 0.85));
+  }, [bill]);
+
+  return (
+    <section id="calculator" className="py-20 sm:py-32 bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div>
+            <h2 className="text-emerald-600 font-bold tracking-widest uppercase text-xs sm:text-sm mb-4">Savings Calculator</h2>
+            <h3 className="text-3xl sm:text-5xl font-display font-bold text-slate-900 dark:text-white mb-6 leading-tight">
+              See How Much <br />
+              <span className="text-emerald-500">You Could Save.</span>
+            </h3>
+            <p className="text-slate-600 dark:text-slate-400 text-lg mb-8 max-w-md">
+              Enter your average monthly electricity bill to estimate your potential savings over the next 25 years with SolarFlow.
+            </p>
+            
+            <div className="space-y-8">
+              <div>
+                <div className="flex justify-between mb-4">
+                  <span className="text-slate-900 dark:text-white font-bold">Monthly Bill</span>
+                  <span className="text-emerald-500 font-bold text-xl">${bill}</span>
+                </div>
+                <input 
+                  type="range" 
+                  min="50" 
+                  max="1000" 
+                  step="10"
+                  value={bill}
+                  onChange={(e) => setBill(parseInt(e.target.value))}
+                  className="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                />
+                <div className="flex justify-between mt-2 text-xs text-slate-400 font-bold uppercase tracking-wider">
+                  <span>$50</span>
+                  <span>$1000</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                  <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Annual Savings</p>
+                  <p className="text-2xl font-display font-bold text-slate-900 dark:text-white">${Math.round(bill * 12 * 0.85).toLocaleString()}</p>
+                </div>
+                <div className="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm">
+                  <p className="text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">System ROI</p>
+                  <p className="text-2xl font-display font-bold text-slate-900 dark:text-white">4.2 Years</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="glass dark:glass-dark p-8 sm:p-12 rounded-[3rem] border-emerald-500/20 relative z-10">
+              <div className="text-center mb-8">
+                <p className="text-slate-500 dark:text-slate-400 text-sm font-bold uppercase tracking-widest mb-2">Estimated 25-Year Savings</p>
+                <p className="text-5xl sm:text-7xl font-display font-bold text-emerald-500 tracking-tight">
+                  ${savings.toLocaleString()}
+                </p>
+              </div>
+              
+              <div className="space-y-4 mb-8">
+                {[
+                  { label: "Carbon Offset", value: "142 Tons CO2", icon: Leaf },
+                  { label: "Property Value", value: "+4.1% Increase", icon: TrendingDown },
+                  { label: "Energy Independence", value: "100% Guaranteed", icon: ShieldCheck }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
+                    <div className="bg-emerald-500/10 p-2 rounded-lg">
+                      <item.icon className="w-5 h-5 text-emerald-500" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{item.label}</p>
+                      <p className="text-slate-900 dark:text-white font-bold">{item.value}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button className="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-5 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-emerald-500/20 active:scale-95">
+                Get a Custom Quote
+              </button>
+            </div>
+            
+            {/* Decorative background element */}
+            <div className="absolute -top-10 -right-10 w-64 h-64 bg-emerald-500/10 blur-[100px] rounded-full"></div>
+            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const BentoFeatures = () => {
+  return (
+    <section id="technology" className="py-20 sm:py-32 bg-white dark:bg-slate-950 bg-grid transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 sm:mb-20 gap-6 sm:gap-8">
+          <div className="max-w-2xl">
+            <h2 className="text-emerald-600 font-bold tracking-widest uppercase text-xs sm:text-sm mb-3 sm:mb-4">The Technology</h2>
+            <p className="text-3xl sm:text-5xl md:text-6xl font-display font-bold text-slate-900 dark:text-white leading-tight">
+              Engineered for <br className="hidden sm:block" />
+              <span className="text-slate-400">Extreme Performance.</span>
+            </p>
+          </div>
+          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-sm">
+            We don't just install panels. We build intelligent energy ecosystems that adapt to your lifestyle.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {/* Large Bento Card */}
+          <div className="sm:col-span-2 bento-card flex flex-col justify-between min-h-[300px] sm:min-h-[400px]">
+            <div className="bg-emerald-500 w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-6 sm:mb-8">
+              <CloudSun className="text-white w-6 h-6 sm:w-8 sm:h-8" />
+            </div>
+            <div>
+              <h3 className="text-2xl sm:text-3xl font-display font-bold mb-3 sm:mb-4 text-slate-900 dark:text-white">All-Weather Harvesting</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-md">
+                Our proprietary bifacial cells capture energy from direct sunlight and reflected light, increasing output by 30% in overcast conditions.
+              </p>
+            </div>
+            <div className="absolute top-8 right-8 sm:top-12 sm:right-12 opacity-5 sm:opacity-10 pointer-events-none">
+              <Sun className="w-32 h-32 sm:w-48 sm:h-48 text-slate-900 dark:text-white" />
+            </div>
+          </div>
+
+          {/* Small Bento Card */}
+          <div className="bento-card bg-slate-900 text-white border-none group">
+            <div className="bg-white/10 w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-6 sm:mb-8 group-hover:bg-emerald-500 transition-colors">
+              <Battery className="text-white w-6 h-6 sm:w-8 sm:h-8" />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-display font-bold mb-3 sm:mb-4">Smart Storage</h3>
+            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Intelligent battery management that predicts peak usage and stores energy when it's cheapest.
+            </p>
+          </div>
+
+          {/* Small Bento Card */}
+          <div className="bento-card">
+            <div className="bg-blue-50 dark:bg-blue-500/10 w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-6 sm:mb-8">
+              <Globe className="text-blue-500 w-6 h-6 sm:w-8 sm:h-8" />
+            </div>
+            <h3 className="text-xl sm:text-2xl font-display font-bold mb-3 sm:mb-4 text-slate-900 dark:text-white">Global Impact</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+              Every installation contributes to our global initiative to bring clean water to remote areas.
+            </p>
+          </div>
+
+          {/* Large Bento Card */}
+          <div className="sm:col-span-2 bento-card bg-emerald-50 dark:bg-emerald-500/5 border-emerald-100 dark:border-emerald-500/10 flex flex-col sm:flex-row items-start sm:items-center gap-8 sm:gap-12">
+            <div className="hidden sm:block w-1/3">
+              <div className="aspect-square bg-white dark:bg-slate-800 rounded-2xl sm:rounded-3xl shadow-inner flex items-center justify-center">
+                <Award className="w-12 h-12 sm:w-24 sm:h-24 text-emerald-500" />
+              </div>
+            </div>
+            <div className="flex-1">
+              <h3 className="text-2xl sm:text-3xl font-display font-bold mb-3 sm:mb-4 text-slate-900 dark:text-white">Certified Excellence</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-6">
+                Voted #1 Solar Provider for three consecutive years. Our systems are built to last 30+ years with zero maintenance.
+              </p>
+              <button className="flex items-center gap-2 font-bold text-emerald-600 group text-sm sm:text-base">
+                View our certifications
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const ImpactSection = () => {
+  return (
+    <section id="impact" className="py-20 sm:py-32 bg-slate-950 text-white overflow-hidden relative">
+      <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+      
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+        <div className="text-center mb-16 sm:mb-24">
+          <h2 className="text-emerald-400 font-bold tracking-widest uppercase text-xs sm:text-sm mb-3 sm:mb-4">Our Global Footprint</h2>
+          <p className="text-3xl sm:text-5xl md:text-7xl font-display font-bold tracking-tight">Real Data. Real Change.</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 sm:gap-16">
+          {[
+            { label: "Homes Powered", value: "42k+", suffix: "Units" },
+            { label: "Carbon Offset", value: "1.2M", suffix: "Tons" },
+            { label: "Customer Savings", value: "$85M", suffix: "USD" }
+          ].map((stat, i) => (
+            <div key={i} className="text-center">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="text-6xl sm:text-7xl md:text-8xl font-display font-bold text-emerald-500 mb-2 sm:mb-4"
+              >
+                {stat.value}
+              </motion.div>
+              <p className="text-lg sm:text-xl font-bold mb-1 sm:mb-2">{stat.label}</p>
+              <p className="text-slate-500 uppercase tracking-widest text-[10px] sm:text-xs font-bold">{stat.suffix}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const Footer = () => {
+  return (
+    <footer className="bg-white dark:bg-slate-950 pt-20 sm:pt-32 pb-8 sm:pb-12 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 sm:gap-16 mb-16 sm:mb-24">
+          <div className="sm:col-span-2">
+            <div className="flex items-center gap-2 mb-6 sm:mb-8">
+              <div className="bg-emerald-500 p-1.5 rounded-lg">
+                <Sun className="text-white w-5 h-5" />
+              </div>
+              <span className="text-xl sm:text-2xl font-display font-bold tracking-tight text-slate-900 dark:text-white">SolarFlow</span>
+            </div>
+            <p className="text-slate-500 dark:text-slate-400 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-sm">
+              We're on a mission to accelerate the world's transition to sustainable energy through beautiful, high-performance technology.
+            </p>
+            <div className="flex gap-4">
+              {[Phone, Mail, MapPin].map((Icon, i) => (
+                <div key={i} className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-slate-50 dark:bg-slate-900 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-all cursor-pointer">
+                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="font-bold text-slate-900 dark:text-white mb-6 sm:mb-8 uppercase tracking-widest text-[10px] sm:text-xs">Platform</h4>
+            <ul className="space-y-3 sm:space-y-4 text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base">
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Technology</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Monitoring</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Storage</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Integration</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-slate-900 dark:text-white mb-6 sm:mb-8 uppercase tracking-widest text-[10px] sm:text-xs">Company</h4>
+            <ul className="space-y-3 sm:space-y-4 text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base">
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Our Story</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Impact</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Careers</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Press</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-slate-900 dark:text-white mb-6 sm:mb-8 uppercase tracking-widest text-[10px] sm:text-xs">Support</h4>
+            <ul className="space-y-3 sm:space-y-4 text-slate-500 dark:text-slate-400 font-medium text-sm sm:text-base">
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Help Center</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Contact</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Warranty</a></li>
+              <li><a href="#" className="hover:text-emerald-500 transition-colors">Status</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div className="pt-8 sm:pt-12 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 text-slate-400 text-xs sm:text-sm font-medium text-center md:text-left">
+          <p>© 2026 SolarFlow Inc. Built for a better planet.</p>
+          <div className="flex gap-6 sm:gap-10">
+            <a href="#" className="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy</a>
+            <a href="#" className="hover:text-slate-900 dark:hover:text-white transition-colors">Terms</a>
+            <a href="#" className="hover:text-slate-900 dark:hover:text-white transition-colors">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-slate-950 font-sans selection:bg-emerald-100 selection:text-emerald-900 transition-colors duration-300">
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Hero />
+      <BentoFeatures />
+      <Calculator />
+      <ImpactSection />
+      <Footer />
+    </div>
+  );
+}
